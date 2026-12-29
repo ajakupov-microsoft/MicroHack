@@ -143,6 +143,24 @@ Each challenge follows the same anatomy, so you always know where to look:
 > own `📊 Results Summary` cell — that's where the "why this matters for governance"
 > payoff actually lands.
 
+## Network posture of the lab
+
+The lab deployment is intentionally **not** network-isolated. It creates no virtual network,
+private endpoints or private DNS zones. Every service (Foundry, Cosmos DB, Storage, Key Vault,
+Event Hub, Logic App) keeps public network access enabled, and API Management is not
+network-injected. "Hub and spoke" here is a logical split between the central governance
+layer and the team workloads, not a network topology.
+
+This keeps the lab fast and cheap to deploy for many attendees in shared subscriptions, and
+lets the notebooks run from any laptop without a VPN or jump host. Network isolation is not
+part of the learning goals.
+
+> [!IMPORTANT]
+> This is not a production-ready network design. For production, put APIM, Foundry, Cosmos DB,
+> Key Vault, Storage and Event Hub behind private endpoints (with private DNS) or inject APIM
+> into a VNet, and make the accounts private-only. See the Citadel accelerator for the
+> network-isolated option.
+
 ## Repository layout
 
 ```
