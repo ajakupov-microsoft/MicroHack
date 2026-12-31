@@ -176,6 +176,8 @@ for d in json.load(sys.stdin):
 A subscription policy turns public network access off on new resources unless they carry the
 tag `SecurityControl` = `Ignore`. The lab deployment adds that tag to every resource, so the
 usage storage account, Cosmos DB and the Key Vaults stay reachable for the notebooks and the usage pipeline.
+The lab has no VNet or private endpoints by design; all services are reachable over public
+endpoints (see "Network posture of the lab" in the README).
 You have nothing to do unless you see one of these symptoms:
 
 - Challenge 4: *"Key Vault unreachable (HttpResponseError); using APIM credentials instead"*
