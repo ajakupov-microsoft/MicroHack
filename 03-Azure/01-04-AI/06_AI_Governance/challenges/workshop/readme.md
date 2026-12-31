@@ -592,6 +592,18 @@ Creates a deliberately weak HR prompt agent, generates traffic, optionally score
 </details>
 
 <details>
+<summary><strong>10. Foundry Agent Optimizer</strong> — generate, score and promote candidate fixes for an agent</summary>
+
+| | |
+|---|---|
+| **Notebook** | `10. foundry-agent-optimizer.ipynb` |
+| **Extra pre-reqs** | The `optimizer-model` deployment (GPT-5.4, provisioned by the lab) |
+
+Creates a deliberately weak HR prompt agent, estimates the cost of an optimization job, runs it with three candidates, compares score, tokens and cost per task, then promotes the best candidate as a new agent version.
+
+</details>
+
+<details>
 <summary><strong>Extra 1. Publish and Use the HR MCP via APIM</strong> — publish and consume an HR MCP server through APIM (requires setup scripts)</summary>
 
 | | |

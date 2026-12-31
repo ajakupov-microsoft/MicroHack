@@ -24,7 +24,7 @@ protocol (chat completions, Responses API, A2A, MCP) a team chooses to build wit
 
 Your lab automation ([`labautomation/`](labautomation/)) provisions a dedicated **Hub**
 (APIM + a Foundry account for governance) and **Spoke** (a sample Foundry workload) per
-attendee. The nine challenges then walk you through the **unchanged Citadel workshop
+attendee. The ten challenges then walk you through the **unchanged Citadel workshop
 notebooks** — each one a self-contained, already-documented exercise — in the order the
 governance model builds up: onboard a backend, expose it universally, add access
 contracts (RBAC + capacity), drive those contracts from real agent frameworks, add PII
@@ -137,6 +137,7 @@ Each challenge follows the same anatomy, so you always know where to look:
 - **Challenge 7**: **[Build a Governed Hosted Agent with AGT](challenges/challenge-07.md)** *(40 min)* — deploy a Foundry Hosted Agent governed end-to-end by the Agent Governance Toolkit.
 - **Challenge 8**: **[Publish a Foundry Agent as an A2A Endpoint](challenges/challenge-08.md)** *(35 min)* — publish and call an agent-to-agent endpoint through APIM.
 - **Challenge 9**: **[Agent Insights](challenges/challenge-09.md)** *(30 min)* — let Foundry analyse agent traces, find recurring issues and apply a verified fix.
+- **Challenge 10**: **[Agent Optimizer](challenges/challenge-10.md)** *(25 min)* — let Foundry generate and score candidate fixes, then promote one based on quality and cost.
 - **Extra challenge 1** *(optional / instructor-led)*: **[HR MCP via APIM](challenges/challenge-extra-01.md)** *(variable)* — publish and consume an MCP server through APIM; requires facilitator-provisioned infrastructure beyond this lab's automation.
 
 > [!TIP]
@@ -150,7 +151,7 @@ Each challenge follows the same anatomy, so you always know where to look:
 06_AI_Governance/
   README.md                    This file
   challenges/                  Participant-facing content
-    challenge-01.md … challenge-09.md, challenge-extra-01.md   The challenge instructions
+    challenge-01.md … challenge-10.md, challenge-extra-01.md   The challenge instructions
     finish.md                  Wrap-up and cleanup
     azure.yaml                 azd project-root marker — makes the notebooks'
                                `azd env get-value` calls resolve. Not used to deploy.
@@ -191,6 +192,7 @@ Participants should attempt each challenge first.
 * [Solution 7 — Build a Governed Hosted Agent with AGT](walkthrough/challenge-07/solution-07.md)
 * [Solution 8 — Publish a Foundry Agent as an A2A Endpoint](walkthrough/challenge-08/solution-08.md)
 * [Solution 9 — Agent Insights](walkthrough/challenge-09/solution-09.md)
+* [Solution 10 — Agent Optimizer](walkthrough/challenge-10/solution-10.md)
 * [Solution Extra 1 — HR MCP via APIM](walkthrough/challenge-extra-01/solution-extra-01.md)
 
 ➡️ [Finish](challenges/finish.md)

@@ -1,6 +1,6 @@
 # Extra Challenge 1: HR MCP via APIM (Optional / Instructor-Led)
 
-**[Home](../README.md)** - [← Previous Challenge](challenge-09.md)
+**[Home](../README.md)** - [← Previous Challenge](challenge-10.md)
 
 > [!IMPORTANT]
 > **This challenge requires infrastructure this lab's automation does not deploy.**
