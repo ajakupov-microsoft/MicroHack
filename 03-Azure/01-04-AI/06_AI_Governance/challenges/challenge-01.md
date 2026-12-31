@@ -21,7 +21,7 @@ sign in to Azure, then write a `.env` file that every workshop notebook reads.
 ### Part A — Set up your notebook environment (15 min)
 
 Your lab resources are **already deployed**. You do not run `azd up`. This section
-connects your machine to them, and it applies to all ten challenges — do it once.
+connects your machine to them, and it applies to all eleven challenges — do it once.
 
 #### A.1 — Sign in to Azure
 

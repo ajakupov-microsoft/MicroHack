@@ -1,10 +1,9 @@
 # Challenge 10: Agent Optimizer - Let Foundry Propose the Fix
 
-**[Home](../README.md)** - [← Previous Challenge](challenge-09.md) - [Next Challenge →](challenge-extra-01.md)
+**[Home](../README.md)** - [← Previous Challenge](challenge-09.md) - [Next Challenge →](challenge-11.md)
 
 > [!NOTE]
-> This is the second challenge of **Part 3 - Foundry Tokenomics (FinOps)**. Challenge 11 (Model Router) will follow it;
-> until it is added, the next challenge is the optional HR MCP extra challenge (Extra 1).
+> This is the second challenge of **Part 3 - Foundry Tokenomics (FinOps)**. Challenge 11 (Model Router) follows it.
 
 ## 🎯 Objective
 
