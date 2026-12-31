@@ -592,11 +592,11 @@ Creates a deliberately weak HR prompt agent, generates traffic, optionally score
 </details>
 
 <details>
-<summary><strong>12. Publish and Use the HR MCP via APIM</strong> — publish and consume an HR MCP server through APIM (requires setup scripts)</summary>
+<summary><strong>Extra 1. Publish and Use the HR MCP via APIM</strong> — publish and consume an HR MCP server through APIM (requires setup scripts)</summary>
 
 | | |
 |---|---|
-| **Notebook** | `12. publish-and-use-hr-mcp-via-apim.ipynb` |
+| **Notebook** | `extra-01. publish-and-use-hr-mcp-via-apim.ipynb` |
 | **Extra pre-reqs** | The HR MCP server must be deployed and published first (see steps below) |
 
 Demonstrates the HR **Model Context Protocol (MCP)** server through **Azure API Management only**. It validates the Citadel-style APIM access contract, exercises MCP protocol/tool calls, demonstrates the APIM `5 tools/call per 30 seconds` rate-limit policy, inspects APIM logs, and deploys a Foundry hosted agent whose tools come from the APIM-published MCP endpoint. Everything required to run this notebook lives in the `mcp-hr/` folder.

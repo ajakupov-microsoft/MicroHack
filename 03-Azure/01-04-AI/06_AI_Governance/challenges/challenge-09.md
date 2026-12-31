@@ -1,11 +1,11 @@
 # Challenge 9: Agent Insights - Find and Fix Recurring Agent Problems
 
-**[Home](../README.md)** - [← Previous Challenge](challenge-08.md) - [Next Challenge →](challenge-12.md)
+**[Home](../README.md)** - [← Previous Challenge](challenge-08.md) - [Next Challenge →](challenge-extra-01.md)
 
 > [!NOTE]
 > This is the first challenge of **Part 3 - Foundry Tokenomics (FinOps)**. Challenges 10 (Agent Optimizer)
-> and 11 (Model Router) will follow it; until they are added, the next challenge is the optional
-> HR MCP challenge (12).
+> and 11 (Model Router) will follow it; until they are added, the next challenge is the
+> optional HR MCP extra challenge (Extra 1).
 
 ## 🎯 Objective
 

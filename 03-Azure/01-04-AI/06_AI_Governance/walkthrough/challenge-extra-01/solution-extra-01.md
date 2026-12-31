@@ -1,6 +1,6 @@
-# Solution 12 — HR MCP via APIM (Optional / Instructor-Led)
+# Solution Extra 1 — HR MCP via APIM (Optional / Instructor-Led)
 
-**[← Back to Challenge 12](../../challenges/challenge-12.md)** · [Home](../../README.md) · [← Solution 09](../challenge-09/solution-09.md) · [Finish →](../../challenges/finish.md)
+**[← Back to Extra Challenge 1](../../challenges/challenge-extra-01.md)** · [Home](../../README.md) · [← Solution 09](../challenge-09/solution-09.md) · [Finish →](../../challenges/finish.md)
 
 Duration: variable
 
@@ -15,7 +15,7 @@ Duration: variable
 ## Reference notebook
 
 This challenge is driven by
-`challenges/workshop/12. publish-and-use-hr-mcp-via-apim.ipynb`.
+`challenges/workshop/extra-01. publish-and-use-hr-mcp-via-apim.ipynb`.
 The notebook is the upstream Citadel workshop notebook (unchanged apart from its
 setup cell, which now also reads configuration from the environment) and is the
 authoritative solution — it contains the working code, the expected output, and its own
