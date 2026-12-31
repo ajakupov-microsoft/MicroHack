@@ -106,10 +106,10 @@ already set in the environment. Both routes work; you only need one.
 
 ## Challenges
 
-This MicroHack is divided into nine challenges. Challenges 1–6 build up the core
+This MicroHack is divided into ten challenges (nine plus one optional extra). Challenges 1–6 build up the core
 governance model (backends → universal API → access contracts → agent frameworks → PII →
 unified API); challenges 7–8 graduate to hosted, governed agents and agent-to-agent
-publishing; challenge 9 covers MCP publishing and is **optional/instructor-led**, since it
+publishing; challenges 9–11 form **Part 3 - Foundry Tokenomics (FinOps)** (challenge 9 Agent Insights is available; 10 Agent Optimizer and 11 Model Router are coming); **extra challenge 1** covers MCP publishing and is **optional/instructor-led**, since it
 needs infrastructure this lab's automation doesn't provision on its own.
 
 ### Challenge structure
@@ -136,7 +136,8 @@ Each challenge follows the same anatomy, so you always know where to look:
 - **Challenge 6**: **[Unified AI API Across Providers](challenges/challenge-06.md)** *(35 min)* — one API surface across Azure OpenAI, Foundry inference, Responses API, and Gemini-compatible patterns.
 - **Challenge 7**: **[Build a Governed Hosted Agent with AGT](challenges/challenge-07.md)** *(40 min)* — deploy a Foundry Hosted Agent governed end-to-end by the Agent Governance Toolkit.
 - **Challenge 8**: **[Publish a Foundry Agent as an A2A Endpoint](challenges/challenge-08.md)** *(35 min)* — publish and call an agent-to-agent endpoint through APIM.
-- **Challenge 9** *(optional / instructor-led)*: **[HR MCP via APIM](challenges/challenge-09.md)** *(variable)* — publish and consume an MCP server through APIM; requires facilitator-provisioned infrastructure beyond this lab's automation.
+- **Challenge 9**: **[Agent Insights](challenges/challenge-09.md)** *(30 min)* — let Foundry analyse agent traces, find recurring issues and apply a verified fix.
+- **Extra challenge 1** *(optional / instructor-led)*: **[HR MCP via APIM](challenges/challenge-extra-01.md)** *(variable)* — publish and consume an MCP server through APIM; requires facilitator-provisioned infrastructure beyond this lab's automation.
 
 > [!TIP]
 > It's tempting to race through, but pause after each challenge and read the notebook's
@@ -149,11 +150,11 @@ Each challenge follows the same anatomy, so you always know where to look:
 06_AI_Governance/
   README.md                    This file
   challenges/                  Participant-facing content
-    challenge-01.md … challenge-09.md   The challenge instructions
+    challenge-01.md … challenge-09.md, challenge-extra-01.md   The challenge instructions
     finish.md                  Wrap-up and cleanup
     azure.yaml                 azd project-root marker — makes the notebooks'
                                `azd env get-value` calls resolve. Not used to deploy.
-    workshop/                  The 9 unchanged Citadel workshop notebooks this
+    workshop/                  The Citadel workshop notebooks this
                                MicroHack is built on (plus their agent/MCP sources)
     shared/                    utils.py / apimtools.py — imported by the notebooks
                                via `sys.path.insert(1, '../shared')`
@@ -174,7 +175,7 @@ Each challenge follows the same anatomy, so you always know where to look:
 > `challenges/workshop/`, `challenges/shared/`, `challenges/bicep/` and `challenges/azure.yaml`
 > reproduce the upstream repository's own layout. That nesting is deliberate: the workshop
 > notebooks are **unmodified**, and they resolve `../shared` and `../bicep/infra` relative to
-> their own folder. Moving or flattening these breaks challenges 1, 2, 3, 5, 6, 8 and 9.
+> their own folder. Moving or flattening these breaks challenges 1, 2, 3, 5, 6, 8 and extra 1.
 
 ## Solutions — spoiler warning
 
@@ -189,7 +190,8 @@ Participants should attempt each challenge first.
 * [Solution 6 — Unified AI API Across Providers](walkthrough/challenge-06/solution-06.md)
 * [Solution 7 — Build a Governed Hosted Agent with AGT](walkthrough/challenge-07/solution-07.md)
 * [Solution 8 — Publish a Foundry Agent as an A2A Endpoint](walkthrough/challenge-08/solution-08.md)
-* [Solution 9 — HR MCP via APIM](walkthrough/challenge-09/solution-09.md)
+* [Solution 9 — Agent Insights](walkthrough/challenge-09/solution-09.md)
+* [Solution Extra 1 — HR MCP via APIM](walkthrough/challenge-extra-01/solution-extra-01.md)
 
 ➡️ [Finish](challenges/finish.md)
 

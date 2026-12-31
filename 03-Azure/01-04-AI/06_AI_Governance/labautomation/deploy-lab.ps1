@@ -480,6 +480,7 @@ $hubAiId        = Get-OutVal $deployOutputs 'APP_INSIGHTS_RESOURCE_ID'
 $spokeAiId      = Get-OutVal $deployOutputs 'SPOKE_APP_INSIGHTS_RESOURCE_ID'
 $apimResourceId = Get-OutVal $deployOutputs 'APIM_RESOURCE_ID'
 $acrId          = Get-OutVal $deployOutputs 'SPOKE_ACR_RESOURCE_ID'
+$storageId      = Get-OutVal $deployOutputs 'STORAGE_ACCOUNT_RESOURCE_ID'
 
 # RBAC role IDs (built-in). Matched by GUID, never by display name: Azure has since renamed
 # 'Azure AI User' to 'Foundry User' and 'Azure AI Project Manager' to 'Foundry Project Manager'.
@@ -520,6 +521,16 @@ $monitoringRoles = [ordered]@{
 # 'API Management Service Operator Role' only manages the service itself (not entities),
 # and 'API Management Service Reader Role' is read-only — neither supports the
 # create/update-product/subscription flows the notebooks perform.
+# Challenge 9 (Agent Insights): reading agent traces and their content from the spoke
+# App Insights needs 'Privileged Monitoring Data Reader' on top of Monitoring Reader; the
+# Evals step reads and writes the project's linked storage account.
+$insightsRoles = [ordered]@{
+    'Privileged Monitoring Data Reader' = 'dbc9c667-e97f-4491-aee6-90b9cf960190'
+}
+$storageRoles = [ordered]@{
+    'Storage Blob Data Contributor' = 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'
+}
+
 $apimRoles = [ordered]@{
     'API Management Service Contributor' = '312a565d-c81f-4fd8-895a-4e21e48d571c'
 }
@@ -543,6 +554,8 @@ $rbacTargets = @(
     @{ Label = 'spoke Log Analytics';   Scope = $spokeLaId;      Roles = $monitoringRoles; Required = $false }
     @{ Label = 'hub App Insights';      Scope = $hubAiId;        Roles = $monitoringRoles; Required = $false }
     @{ Label = 'spoke App Insights';    Scope = $spokeAiId;      Roles = $monitoringRoles; Required = $false }
+    @{ Label = 'spoke App Insights (trace content, challenge 9)'; Scope = $spokeAiId; Roles = $insightsRoles; Required = $false }
+    @{ Label = 'lab storage account (evaluations, challenge 9)'; Scope = $storageId; Roles = $storageRoles; Required = $false }
     @{ Label = 'spoke ACR';             Scope = $acrId;          Roles = $acrRoles;        Required = $false }
 )
 

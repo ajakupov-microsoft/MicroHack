@@ -228,7 +228,7 @@ subscription-Reader, so they cannot self-register:
 | `Microsoft.Storage` | Usage ingestion storage account |
 | `Microsoft.ManagedIdentity` | User-assigned identities for APIM backend auth |
 | `Microsoft.ContainerRegistry` | Spoke ACR (challenge 7) |
-| `Microsoft.App` *(optional)* | HR MCP Container App (challenge 9, instructor-led) |
+| `Microsoft.App` *(optional)* | HR MCP Container App (extra challenge 1, instructor-led) |
 | `Microsoft.AlertsManagement` *(optional)* | Governance alert rules (optional extension) |
 
 Registration is best-effort by design: if the shared hook throws, the platform runs **no** labs

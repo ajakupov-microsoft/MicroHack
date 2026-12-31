@@ -53,7 +53,7 @@ $providers = @(
     @{ Namespace = 'Microsoft.Storage';                Required = $true;  Reason = 'Usage ingestion storage account' }
     @{ Namespace = 'Microsoft.ManagedIdentity';        Required = $true;  Reason = 'User-assigned identities for APIM backend auth' }
     @{ Namespace = 'Microsoft.ContainerRegistry';      Required = $true;  Reason = 'Spoke ACR (challenge 7 container publishing)' }
-    @{ Namespace = 'Microsoft.App';                    Required = $false; Reason = 'HR MCP Container App (challenge 9, instructor-led)' }
+    @{ Namespace = 'Microsoft.App';                    Required = $false; Reason = 'HR MCP Container App (extra challenge 1, instructor-led)' }
     @{ Namespace = 'Microsoft.AlertsManagement';       Required = $false; Reason = 'Governance alert rules (optional extension)' }
 )
 
