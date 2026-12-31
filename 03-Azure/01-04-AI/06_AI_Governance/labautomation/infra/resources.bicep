@@ -1711,6 +1711,28 @@ resource spokeOptimizerModel 'Microsoft.CognitiveServices/accounts/deployments@2
   }
 }
 
+// ===== Spoke: model router deployment (challenge 11) =====
+// Default settings: Balanced routing mode across the full model pool. Chained after
+// 'optimizer-model': one write at a time per account.
+resource spokeModelRouter 'Microsoft.CognitiveServices/accounts/deployments@2025-04-01-preview' = {
+  parent: spokeFoundryAccount
+  dependsOn: [
+    spokeOptimizerModel
+  ]
+  name: 'model-router'
+  sku: {
+    name: 'GlobalStandard'
+    capacity: 10
+  }
+  properties: {
+    model: {
+      format: 'OpenAI'
+      name: 'model-router'
+      version: '2025-11-18'
+    }
+  }
+}
+
 // ===== Spoke: storage connection for Foundry Evals (challenge 9) =====
 // Evaluation runs read the dataset from, and write results to, a storage account linked to
 // the project. Without this connection runs fail with ContainerNotFound. The lab storage
@@ -1718,7 +1740,7 @@ resource spokeOptimizerModel 'Microsoft.CognitiveServices/accounts/deployments@2
 resource spokeEvalStorageConnection 'Microsoft.CognitiveServices/accounts/projects/connections@2025-04-01-preview' = {
   parent: spokeFoundryProject
   dependsOn: [
-    spokeOptimizerModel
+    spokeModelRouter
   ]
   name: 'evalstorage'
   properties: {
@@ -1898,3 +1920,4 @@ output INSIGHTS_JUDGE_MODEL string = spokeInsightsJudge.name
 
 // Challenge 10: Agent Optimizer
 output OPTIMIZER_MODEL string = spokeOptimizerModel.name
+output MODEL_ROUTER_DEPLOYMENT string = spokeModelRouter.name

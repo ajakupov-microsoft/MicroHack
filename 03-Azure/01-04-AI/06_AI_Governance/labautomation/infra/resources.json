@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.49.2.45890",
-      "templateHash": "11194642462485838822"
+      "templateHash": "8791591800038320386"
     }
   },
   "parameters": {
@@ -1910,6 +1910,26 @@
       ]
     },
     {
+      "type": "Microsoft.CognitiveServices/accounts/deployments",
+      "apiVersion": "2025-04-01-preview",
+      "name": "[format('{0}/{1}', variables('spokeFoundryAccountName'), 'model-router')]",
+      "sku": {
+        "name": "GlobalStandard",
+        "capacity": 10
+      },
+      "properties": {
+        "model": {
+          "format": "OpenAI",
+          "name": "model-router",
+          "version": "2025-11-18"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', variables('spokeFoundryAccountName'))]",
+        "[resourceId('Microsoft.CognitiveServices/accounts/deployments', variables('spokeFoundryAccountName'), 'optimizer-model')]"
+      ]
+    },
+    {
       "type": "Microsoft.CognitiveServices/accounts/projects/connections",
       "apiVersion": "2025-04-01-preview",
       "name": "[format('{0}/{1}/{2}', variables('spokeFoundryAccountName'), variables('spokeFoundryProjectName'), 'evalstorage')]",
@@ -1927,7 +1947,7 @@
       },
       "dependsOn": [
         "[resourceId('Microsoft.CognitiveServices/accounts/projects', variables('spokeFoundryAccountName'), variables('spokeFoundryProjectName'))]",
-        "[resourceId('Microsoft.CognitiveServices/accounts/deployments', variables('spokeFoundryAccountName'), 'optimizer-model')]",
+        "[resourceId('Microsoft.CognitiveServices/accounts/deployments', variables('spokeFoundryAccountName'), 'model-router')]",
         "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))]"
       ]
     },
@@ -2866,6 +2886,10 @@
     "OPTIMIZER_MODEL": {
       "type": "string",
       "value": "optimizer-model"
+    },
+    "MODEL_ROUTER_DEPLOYMENT": {
+      "type": "string",
+      "value": "model-router"
     }
   }
 }

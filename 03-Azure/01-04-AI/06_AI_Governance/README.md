@@ -24,7 +24,7 @@ protocol (chat completions, Responses API, A2A, MCP) a team chooses to build wit
 
 Your lab automation ([`labautomation/`](labautomation/)) provisions a dedicated **Hub**
 (APIM + a Foundry account for governance) and **Spoke** (a sample Foundry workload) per
-attendee. The ten challenges then walk you through the **unchanged Citadel workshop
+attendee. The eleven challenges then walk you through the **unchanged Citadel workshop
 notebooks** — each one a self-contained, already-documented exercise — in the order the
 governance model builds up: onboard a backend, expose it universally, add access
 contracts (RBAC + capacity), drive those contracts from real agent frameworks, add PII
@@ -106,10 +106,10 @@ already set in the environment. Both routes work; you only need one.
 
 ## Challenges
 
-This MicroHack is divided into ten challenges (nine plus one optional extra). Challenges 1–6 build up the core
+This MicroHack is divided into eleven challenges (ten plus one optional extra). Challenges 1–6 build up the core
 governance model (backends → universal API → access contracts → agent frameworks → PII →
 unified API); challenges 7–8 graduate to hosted, governed agents and agent-to-agent
-publishing; challenges 9–11 form **Part 3 - Foundry Tokenomics (FinOps)** (challenge 9 Agent Insights is available; 10 Agent Optimizer and 11 Model Router are coming); **extra challenge 1** covers MCP publishing and is **optional/instructor-led**, since it
+publishing; challenges 9–11 form **Part 3 - Foundry Tokenomics (FinOps)** (9 Agent Insights, 10 Agent Optimizer and 11 Model Router); **extra challenge 1** covers MCP publishing and is **optional/instructor-led**, since it
 needs infrastructure this lab's automation doesn't provision on its own.
 
 ### Challenge structure
@@ -138,6 +138,7 @@ Each challenge follows the same anatomy, so you always know where to look:
 - **Challenge 8**: **[Publish a Foundry Agent as an A2A Endpoint](challenges/challenge-08.md)** *(35 min)* — publish and call an agent-to-agent endpoint through APIM.
 - **Challenge 9**: **[Agent Insights](challenges/challenge-09.md)** *(30 min)* — let Foundry analyse agent traces, find recurring issues and apply a verified fix.
 - **Challenge 10**: **[Agent Optimizer](challenges/challenge-10.md)** *(25 min)* — let Foundry generate and score candidate fixes, then promote one based on quality and cost.
+- **Challenge 11**: **[Model Router](challenges/challenge-11.md)** *(30 min)* — route prompts across models automatically, control routing with modes and allowed lists, and compare cost and quality with a fixed model.
 - **Extra challenge 1** *(optional / instructor-led)*: **[HR MCP via APIM](challenges/challenge-extra-01.md)** *(variable)* — publish and consume an MCP server through APIM; requires facilitator-provisioned infrastructure beyond this lab's automation.
 
 > [!TIP]
@@ -151,7 +152,7 @@ Each challenge follows the same anatomy, so you always know where to look:
 06_AI_Governance/
   README.md                    This file
   challenges/                  Participant-facing content
-    challenge-01.md … challenge-10.md, challenge-extra-01.md   The challenge instructions
+    challenge-01.md … challenge-11.md, challenge-extra-01.md   The challenge instructions
     finish.md                  Wrap-up and cleanup
     azure.yaml                 azd project-root marker — makes the notebooks'
                                `azd env get-value` calls resolve. Not used to deploy.
@@ -193,6 +194,7 @@ Participants should attempt each challenge first.
 * [Solution 8 — Publish a Foundry Agent as an A2A Endpoint](walkthrough/challenge-08/solution-08.md)
 * [Solution 9 — Agent Insights](walkthrough/challenge-09/solution-09.md)
 * [Solution 10 — Agent Optimizer](walkthrough/challenge-10/solution-10.md)
+* [Solution 11 — Model Router](walkthrough/challenge-11/solution-11.md)
 * [Solution Extra 1 — HR MCP via APIM](walkthrough/challenge-extra-01/solution-extra-01.md)
 
 ➡️ [Finish](challenges/finish.md)

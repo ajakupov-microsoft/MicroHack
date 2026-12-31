@@ -1,6 +1,6 @@
 # Finish
 
-[← Solution 10](../walkthrough/challenge-10/solution-10.md) · **[Home](../README.md)**
+[← Solution 11](../walkthrough/challenge-11/solution-11.md) · **[Home](../README.md)**
 
 ## Congratulations 🎉
 

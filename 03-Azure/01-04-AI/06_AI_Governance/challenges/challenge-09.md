@@ -4,7 +4,7 @@
 
 > [!NOTE]
 > This is the first challenge of **Part 3 - Foundry Tokenomics (FinOps)**. Challenge 10 (Agent Optimizer) follows it,
-> and challenge 11 (Model Router) will be added after that.
+> and challenge 11 (Model Router) follows that.
 
 ## 🎯 Objective
 

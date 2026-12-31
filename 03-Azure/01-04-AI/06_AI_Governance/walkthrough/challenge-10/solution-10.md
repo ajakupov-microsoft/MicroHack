@@ -1,6 +1,6 @@
 # Solution 10 — Agent Optimizer
 
-**[← Back to Challenge 10](../../challenges/challenge-10.md)** · [Home](../../README.md) · [← Solution 09](../challenge-09/solution-09.md) · [Solution Extra 1 →](../challenge-extra-01/solution-extra-01.md)
+**[← Back to Challenge 10](../../challenges/challenge-10.md)** · [Home](../../README.md) · [← Solution 09](../challenge-09/solution-09.md) · [Solution 11 →](../challenge-11/solution-11.md)
 
 Duration: 25 min
 

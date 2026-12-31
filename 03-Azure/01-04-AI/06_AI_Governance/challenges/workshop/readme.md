@@ -604,6 +604,18 @@ Creates a deliberately weak HR prompt agent, estimates the cost of an optimizati
 </details>
 
 <details>
+<summary><strong>11. Foundry Model Router</strong> — route prompts across models and compare cost and quality</summary>
+
+| | |
+|---|---|
+| **Notebook** | `11. foundry-model-router.ipynb` |
+| **Extra pre-reqs** | The `model-router` deployment (provisioned by the lab) |
+
+Seven examples: Auto, a prompt ladder, routing modes (preview), allowed-model lists and the `invalid_routing_models` error, the routing trace, a cost and quality comparison against a fixed model, and a Foundry agent that uses the router as its model.
+
+</details>
+
+<details>
 <summary><strong>Extra 1. Publish and Use the HR MCP via APIM</strong> — publish and consume an HR MCP server through APIM (requires setup scripts)</summary>
 
 | | |
