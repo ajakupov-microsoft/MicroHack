@@ -1689,6 +1689,28 @@ resource spokeInsightsJudge 'Microsoft.CognitiveServices/accounts/deployments@20
   }
 }
 
+// ===== Spoke: optimization model for Agent Optimizer (challenge 10) =====
+// The optimizer proposes candidate instructions with a full GPT-5-class model; gpt-5.4-mini is
+// not on its supported list. Chained after 'insights-judge': one write at a time per account.
+resource spokeOptimizerModel 'Microsoft.CognitiveServices/accounts/deployments@2025-04-01-preview' = {
+  parent: spokeFoundryAccount
+  dependsOn: [
+    spokeInsightsJudge
+  ]
+  name: 'optimizer-model'
+  sku: {
+    name: 'GlobalStandard'
+    capacity: 100
+  }
+  properties: {
+    model: {
+      format: 'OpenAI'
+      name: 'gpt-5.4'
+      version: '2026-03-05'
+    }
+  }
+}
+
 // ===== Spoke: storage connection for Foundry Evals (challenge 9) =====
 // Evaluation runs read the dataset from, and write results to, a storage account linked to
 // the project. Without this connection runs fail with ContainerNotFound. The lab storage
@@ -1696,7 +1718,7 @@ resource spokeInsightsJudge 'Microsoft.CognitiveServices/accounts/deployments@20
 resource spokeEvalStorageConnection 'Microsoft.CognitiveServices/accounts/projects/connections@2025-04-01-preview' = {
   parent: spokeFoundryProject
   dependsOn: [
-    spokeInsightsJudge
+    spokeOptimizerModel
   ]
   name: 'evalstorage'
   properties: {
@@ -1873,3 +1895,6 @@ output SPOKE_ACR_RESOURCE_ID string = acrSpoke.id
 
 // Challenge 9: Agent Insights and Foundry Evals
 output INSIGHTS_JUDGE_MODEL string = spokeInsightsJudge.name
+
+// Challenge 10: Agent Optimizer
+output OPTIMIZER_MODEL string = spokeOptimizerModel.name

@@ -1,6 +1,6 @@
 # Solution Extra 1 — HR MCP via APIM (Optional / Instructor-Led)
 
-**[← Back to Extra Challenge 1](../../challenges/challenge-extra-01.md)** · [Home](../../README.md) · [← Solution 09](../challenge-09/solution-09.md) · [Finish →](../../challenges/finish.md)
+**[← Back to Extra Challenge 1](../../challenges/challenge-extra-01.md)** · [Home](../../README.md) · [← Solution 10](../challenge-10/solution-10.md) · [Finish →](../../challenges/finish.md)
 
 Duration: variable
 

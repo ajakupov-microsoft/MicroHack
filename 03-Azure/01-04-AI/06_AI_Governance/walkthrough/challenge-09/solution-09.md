@@ -1,6 +1,6 @@
 # Solution 09 — Agent Insights
 
-**[← Back to Challenge 9](../../challenges/challenge-09.md)** · [Home](../../README.md) · [← Solution 08](../challenge-08/solution-08.md) · [Solution Extra 1 →](../challenge-extra-01/solution-extra-01.md)
+**[← Back to Challenge 9](../../challenges/challenge-09.md)** · [Home](../../README.md) · [← Solution 08](../challenge-08/solution-08.md) · [Solution 10 →](../challenge-10/solution-10.md)
 
 Duration: 30 min
 
