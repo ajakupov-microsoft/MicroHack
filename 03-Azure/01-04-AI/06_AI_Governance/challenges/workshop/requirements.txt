@@ -16,7 +16,7 @@ appnope==0.1.4
     # via ipykernel
 asttokens==3.0.1
     # via stack-data
-azure-ai-projects==2.1.0
+azure-ai-projects==2.12.1
     # via workshop (pyproject.toml)
 azure-common==1.1.28
     # via azure-mgmt-apimanagement

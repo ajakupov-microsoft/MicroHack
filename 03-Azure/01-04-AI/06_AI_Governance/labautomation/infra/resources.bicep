@@ -1665,6 +1665,132 @@ resource spokeFoundryAgentModel 'Microsoft.CognitiveServices/accounts/deployment
   }
 }
 
+// ===== Spoke: judge model for Agent Insights and Foundry Evals (challenge 9) =====
+// Agent Insights needs a GPT-5-class judge with at least 50K TPM, and in practice ~200K TPM
+// to finish a scan without rate limiting (a 20K deployment fails the run). The project managed
+// identity calls it, so it gets Cognitive Services OpenAI User below. Chained after
+// 'gpt-4.1': one write at a time per account.
+resource spokeInsightsJudge 'Microsoft.CognitiveServices/accounts/deployments@2025-04-01-preview' = {
+  parent: spokeFoundryAccount
+  dependsOn: [
+    spokeFoundryAgentModel
+  ]
+  name: 'insights-judge'
+  sku: {
+    name: 'GlobalStandard'
+    capacity: 200
+  }
+  properties: {
+    model: {
+      format: 'OpenAI'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
+    }
+  }
+}
+
+// ===== Spoke: storage connection for Foundry Evals (challenge 9) =====
+// Evaluation runs read the dataset from, and write results to, a storage account linked to
+// the project. Without this connection runs fail with ContainerNotFound. The lab storage
+// account is reused; access is Microsoft Entra ID, granted to the project identity below.
+resource spokeEvalStorageConnection 'Microsoft.CognitiveServices/accounts/projects/connections@2025-04-01-preview' = {
+  parent: spokeFoundryProject
+  dependsOn: [
+    spokeInsightsJudge
+  ]
+  name: 'evalstorage'
+  properties: {
+    category: 'AzureBlob'
+    target: 'https://${storageAccount.name}.blob.${environment().suffixes.storage}/'
+    authType: 'AAD'
+    isSharedToAll: false
+    metadata: {
+      ApiType: 'Azure'
+      ResourceId: storageAccount.id
+      AccountName: storageAccount.name
+      ContainerName: 'evaluations'
+    }
+  }
+}
+
+// ===== Spoke: service-to-service RBAC for Agent Insights and Evals =====
+// Participant-facing RBAC stays in deploy-lab.ps1; these are for the Foundry identities.
+resource insightsProjectAccountRoles 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for roleId in [
+  '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd' // Cognitive Services OpenAI User (judge model)
+  '53ca6127-db72-4b80-b1b0-d745d6d5456d' // Foundry User (evaluation jobs)
+]: {
+  scope: spokeFoundryAccount
+  name: guid(spokeFoundryAccount.id, spokeFoundryProject.id, roleId)
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roleId)
+    principalId: spokeFoundryProject.identity.principalId
+    principalType: 'ServicePrincipal'
+  }
+}]
+
+resource insightsProjectAppInsightsRoles 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for roleId in [
+  'acdd72a7-3385-48ef-bd42-f606fba81ae7' // Reader (traces)
+  'dbc9c667-e97f-4491-aee6-90b9cf960190' // Privileged Monitoring Data Reader (trace content)
+]: {
+  scope: aiSpoke
+  name: guid(aiSpoke.id, spokeFoundryProject.id, roleId)
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roleId)
+    principalId: spokeFoundryProject.identity.principalId
+    principalType: 'ServicePrincipal'
+  }
+}]
+
+resource insightsProjectStorageRoles 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for roleId in [
+  'ba92f5b4-2d11-453d-a403-e96b0029c9fe' // Storage Blob Data Contributor (evaluation data)
+]: {
+  scope: storageAccount
+  name: guid(storageAccount.id, spokeFoundryProject.id, roleId)
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roleId)
+    principalId: spokeFoundryProject.identity.principalId
+    principalType: 'ServicePrincipal'
+  }
+}]
+
+resource insightsAccountAccountRoles 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for roleId in [
+  '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd' // Cognitive Services OpenAI User (judge model)
+  '53ca6127-db72-4b80-b1b0-d745d6d5456d' // Foundry User (evaluation jobs)
+]: {
+  scope: spokeFoundryAccount
+  name: guid(spokeFoundryAccount.id, spokeFoundryAccount.id, 'account-mi', roleId)
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roleId)
+    principalId: spokeFoundryAccount.identity.principalId
+    principalType: 'ServicePrincipal'
+  }
+}]
+
+resource insightsAccountAppInsightsRoles 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for roleId in [
+  'acdd72a7-3385-48ef-bd42-f606fba81ae7' // Reader (traces)
+  'dbc9c667-e97f-4491-aee6-90b9cf960190' // Privileged Monitoring Data Reader (trace content)
+]: {
+  scope: aiSpoke
+  name: guid(aiSpoke.id, spokeFoundryAccount.id, 'account-mi', roleId)
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roleId)
+    principalId: spokeFoundryAccount.identity.principalId
+    principalType: 'ServicePrincipal'
+  }
+}]
+
+resource insightsAccountStorageRoles 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for roleId in [
+  'ba92f5b4-2d11-453d-a403-e96b0029c9fe' // Storage Blob Data Contributor (evaluation data)
+]: {
+  scope: storageAccount
+  name: guid(storageAccount.id, spokeFoundryAccount.id, 'account-mi', roleId)
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roleId)
+    principalId: spokeFoundryAccount.identity.principalId
+    principalType: 'ServicePrincipal'
+  }
+}]
+
 // ===== Outputs (returned to deploy-lab.ps1 for HackboxCredential) =====
 
 output HUB_FOUNDRY_PROJECT_ENDPOINT string = 'https://${hubFoundryAccountName}.services.ai.azure.com/api/projects/${hubFoundryProjectName}'
@@ -1702,6 +1828,7 @@ output EVENT_HUB_CONNECTION_STRING string = listKeys('${eventHubNamespace_resour
 
 output LOGIC_APP_NAME string = logicApp.name
 output STORAGE_ACCOUNT_NAME string = storageAccount.name
+output STORAGE_ACCOUNT_RESOURCE_ID string = storageAccount.id
 output STORAGE_ACCOUNT_CONNECTION_STRING string = 'DefaultEndpointsProtocol=https;AccountName=${storageAccount.name};AccountKey=${listKeys(storageAccount.id, storageAccount.apiVersion).keys[0].value};EndpointSuffix=core.windows.net'
 
 output APIM_NAME string = apim.name
@@ -1743,3 +1870,6 @@ output SPOKE_KEY_VAULT_RESOURCE_ID string = kvSpoke.id
 output SPOKE_LOG_ANALYTICS_WORKSPACE_RESOURCE_ID string = laSpoke.id
 output SPOKE_APP_INSIGHTS_RESOURCE_ID string = aiSpoke.id
 output SPOKE_ACR_RESOURCE_ID string = acrSpoke.id
+
+// Challenge 9: Agent Insights and Foundry Evals
+output INSIGHTS_JUDGE_MODEL string = spokeInsightsJudge.name

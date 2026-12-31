@@ -580,11 +580,23 @@ Walks through the full lifecycle of running an HR **prompt agent** on Microsoft 
 </details>
 
 <details>
-<summary><strong>9. Publish and Use the HR MCP via APIM</strong> — publish and consume an HR MCP server through APIM (requires setup scripts)</summary>
+<summary><strong>9. Foundry Agent Insights</strong> — analyse agent traces, find recurring issues and apply a verified fix</summary>
 
 | | |
 |---|---|
-| **Notebook** | `9. publish-and-use-hr-mcp-via-apim.ipynb` |
+| **Notebook** | `9. foundry-agent-insights.ipynb` |
+| **Extra pre-reqs** | Spoke App Insights, the `insights-judge` deployment and the `evalstorage` connection (all provisioned by the lab) |
+
+Creates a deliberately weak HR prompt agent, generates traffic, optionally scores it with built-in evaluators, runs an Agent Insights scan and applies the proposed fix as a new agent version.
+
+</details>
+
+<details>
+<summary><strong>12. Publish and Use the HR MCP via APIM</strong> — publish and consume an HR MCP server through APIM (requires setup scripts)</summary>
+
+| | |
+|---|---|
+| **Notebook** | `12. publish-and-use-hr-mcp-via-apim.ipynb` |
 | **Extra pre-reqs** | The HR MCP server must be deployed and published first (see steps below) |
 
 Demonstrates the HR **Model Context Protocol (MCP)** server through **Azure API Management only**. It validates the Citadel-style APIM access contract, exercises MCP protocol/tool calls, demonstrates the APIM `5 tools/call per 30 seconds` rate-limit policy, inspects APIM logs, and deploys a Foundry hosted agent whose tools come from the APIM-published MCP endpoint. Everything required to run this notebook lives in the `mcp-hr/` folder.

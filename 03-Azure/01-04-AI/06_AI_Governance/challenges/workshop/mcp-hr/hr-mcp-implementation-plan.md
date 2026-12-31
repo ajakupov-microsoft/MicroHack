@@ -91,7 +91,7 @@ All paths are under `workshop/`.
 | `mcp-hr/scripts/publish-hr-mcp-apim.sh` | Bash APIM publication and access-contract deployment. |
 | `mcp-hr/scripts/publish-hr-mcp-apim.ps1` | PowerShell equivalent of APIM publication. |
 | `mcp-hr/hr-mcp-implementation-plan.md` | Public implementation plan. |
-| `9. publish-and-use-hr-mcp-via-apim.ipynb` | Workshop notebook for APIM-mediated MCP validation and agent use. |
+| `12. publish-and-use-hr-mcp-via-apim.ipynb` | Workshop notebook for APIM-mediated MCP validation and agent use. |
 
 The MCP container installs from `mcp-hr/server/requirements.txt`, generated from `mcp-hr/server/pyproject.toml` with uv. Do not add MCP-only runtime packages to the broader workshop notebook environment.
 
